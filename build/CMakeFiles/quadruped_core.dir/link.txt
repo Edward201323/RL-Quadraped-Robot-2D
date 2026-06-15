@@ -1,0 +1,2 @@
+/Library/Developer/CommandLineTools/usr/bin/ar qc libquadruped_core.a CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o
+/Library/Developer/CommandLineTools/usr/bin/ranlib libquadruped_core.a
