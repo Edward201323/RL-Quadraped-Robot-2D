@@ -1,6 +1,6 @@
 CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o: \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/hud.cpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/hud.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/render/hud.cpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/render/hud.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/string \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/__algorithm/max.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/__algorithm/comp.h \

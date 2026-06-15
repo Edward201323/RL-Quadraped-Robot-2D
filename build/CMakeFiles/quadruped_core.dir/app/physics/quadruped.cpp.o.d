@@ -1,6 +1,6 @@
 CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o: \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/physics/quadruped.cpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/physics/quadruped.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/physics/quadruped.cpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/physics/quadruped.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/vector \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/__algorithm/copy.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/__algorithm/copy_move_common.h \
@@ -754,4 +754,4 @@ CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/_types/_nl_item.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/__locale_dir/locale_base_api/bsd_locale_defaults.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/cstdarg \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/physics/vec2.hpp
+  /Users/edwardsong/Projects/current/2DQuadraped/app/physics/vec2.hpp

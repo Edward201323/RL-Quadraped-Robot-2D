@@ -7,6 +7,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/QuadrupedRL.dir/app/main.cpp.o.d"
   "CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o"
   "CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o.d"
+  "CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o"
+  "CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o.d"
   "CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o"
   "CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o.d"
   "CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o"

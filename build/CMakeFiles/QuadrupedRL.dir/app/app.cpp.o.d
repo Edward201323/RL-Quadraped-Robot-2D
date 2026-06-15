@@ -1,6 +1,6 @@
 CMakeFiles/QuadrupedRL.dir/app/app.cpp.o: \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/app.cpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/app.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/app.cpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/app.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/string \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/__algorithm/max.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX15.5.sdk/usr/include/c++/v1/__algorithm/comp.h \
@@ -871,10 +871,11 @@ CMakeFiles/QuadrupedRL.dir/app/app.cpp.o: \
   /opt/homebrew/include/SFML/Graphics/Sprite.hpp \
   /opt/homebrew/include/SFML/Graphics/Text.hpp \
   /opt/homebrew/include/SFML/Graphics/VertexBuffer.hpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/control/gait.hpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/physics/quadruped.hpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/physics/vec2.hpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/camera.hpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/hud.hpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/robot.hpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/ground.hpp
+  /Users/edwardsong/Projects/current/2DQuadraped/app/control/gait.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/physics/quadruped.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/physics/vec2.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/render/camera.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/render/hud.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/render/robot.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/render/ground.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/render/hidpi.hpp

@@ -41,6 +41,7 @@ Quadruped::Quadruped(const QuadrupedConfig& config) : cfg(config) {
         knee.localAnchorB = {-halfShin, 0.f};   // shin's proximal (knee) end
     }
 
+    computeStance();
     reset();
 }
 
@@ -56,18 +57,40 @@ void Quadruped::initBody(Body& b, float length, float radius, float mass) {
     b.invInertia = 1.f / inertia;
 }
 
-// Place the whole robot in its standing pose at horizontal position x. Legs are laid
-// out by forward kinematics from the resting joint angles, then the torso height is
-// chosen so the lowest foot just rests on the ground.
-void Quadruped::reset(float x) {
-    const float thighAngle = cfg.standHipAngle;                       // torso is level
-    const float shinAngle = cfg.standHipAngle + cfg.standKneeAngle;
+// Solve each leg's resting hip/knee angles by inverse kinematics so the foot lands at
+// the configured stance point relative to its hip: front feet reach forward, rear
+// feet reach back, all dropped below the hip — a wide, low, statically stable base.
+// The knee is bent "outward" (front knees forward, rear knees back) for a natural,
+// image-like silhouette. Angles are relative to a level torso.
+void Quadruped::computeStance() {
+    const float L1 = cfg.thighLength, L2 = cfg.shinLength;
+    for (int leg = 0; leg < kNumLegs; ++leg) {
+        const float side = (leg < 2) ? +1.f : -1.f;  // front reaches +x, rear -x
+        const float fx = side * cfg.stanceReach;
+        const float fy = -cfg.stanceDrop;
 
-    // Foot height relative to the torso center (same for every leg) → pick the torso
-    // height H so the foot's lowest point sits a hair above the ground, then settle.
-    const float footYRel = std::sin(thighAngle) * cfg.thighLength +
-                           std::sin(shinAngle) * cfg.shinLength;
-    const float H = cfg.groundHeight + cfg.shinRadius - footYRel + 0.002f;
+        float d = std::sqrt(fx * fx + fy * fy);
+        d = std::min(d, L1 + L2 - 1e-3f);            // keep the target reachable
+        d = std::max(d, std::fabs(L1 - L2) + 1e-3f);
+
+        float cosKnee = (d * d - L1 * L1 - L2 * L2) / (2.f * L1 * L2);
+        cosKnee = std::clamp(cosKnee, -1.f, 1.f);
+        // Bend sign: front knees fold forward (+), rear knees fold back (-).
+        const float kneeBend = side * std::acos(cosKnee);
+
+        const float thigh = std::atan2(fy, fx) -
+                            side * std::atan2(L2 * std::sin(std::fabs(kneeBend)),
+                                              L1 + L2 * std::cos(kneeBend));
+        standHip[leg] = thigh;
+        standKnee[leg] = kneeBend;
+    }
+}
+
+// Place the whole robot in its standing pose at horizontal position x. Each leg is
+// laid out by forward kinematics from its IK'd resting angles, then the torso height
+// is chosen so the feet rest on the ground.
+void Quadruped::reset(float x) {
+    const float H = cfg.groundHeight + cfg.shinRadius + cfg.stanceDrop + 0.002f;
 
     Body& torso = bodies[0];
     torso.pos = {x, H};
@@ -78,6 +101,8 @@ void Quadruped::reset(float x) {
     for (int leg = 0; leg < kNumLegs; ++leg) {
         const float sign = (leg < 2) ? +1.f : -1.f;
         const Vec2 hip = {x + sign * cfg.hipOffset, H};
+        const float thighAngle = standHip[leg];                 // torso is level
+        const float shinAngle = standHip[leg] + standKnee[leg];
 
         Body& thigh = bodies[thighIndex(leg)];
         thigh.angle = thighAngle;
@@ -94,9 +119,21 @@ void Quadruped::reset(float x) {
         shin.angVel = 0.f;
     }
 
-    for (auto& j : joints) j.impulse = {0.f, 0.f};
+    for (auto& j : joints) { j.impulse = {0.f, 0.f}; j.motorImpulse = 0.f; }
     for (int i = 0; i < kNumJoints; ++i) jointTorque[i] = 0.f;
+    // Start every servo holding the stance pose it was just placed in.
+    for (int leg = 0; leg < kNumLegs; ++leg) {
+        jointTarget[2 * leg] = standHip[leg];
+        jointTarget[2 * leg + 1] = standKnee[leg];
+    }
     for (int i = 0; i < kNumLegs; ++i) feetDown[i] = false;
+}
+
+void Quadruped::setJointTarget(int joint, float angle) {
+    if (joint >= 0 && joint < kNumJoints) jointTarget[joint] = angle;
+}
+float Quadruped::getJointTarget(int joint) const {
+    return (joint >= 0 && joint < kNumJoints) ? jointTarget[joint] : 0.f;
 }
 
 void Quadruped::setJointTorque(int joint, float torque) {
@@ -130,9 +167,14 @@ void Quadruped::applyMotorsAndGravity(float h) {
     for (int ji = 0; ji < kNumJoints; ++ji) {
         const bool isHip = (ji % 2 == 0);
         const float maxT = isHip ? cfg.hipMaxTorque : cfg.kneeMaxTorque;
-        const float tau = std::clamp(jointTorque[ji], -maxT, maxT);
         Body& parent = bodies[joints[ji].a];
         Body& child = bodies[joints[ji].b];
+
+        // Motor torque (clamped to the limit) plus intrinsic viscous damping that
+        // opposes the joint's relative rotation — the latter keeps the legs from
+        // resonating like undamped springs.
+        const float relRate = child.angVel - parent.angVel;
+        const float tau = std::clamp(jointTorque[ji], -maxT, maxT) - cfg.jointDamping * relRate;
         child.angVel += child.invInertia * tau * h;
         parent.angVel -= parent.invInertia * tau * h;
     }
@@ -166,8 +208,10 @@ void Quadruped::collectContacts() {
             const float rt = cross(r, t);
             c.massNormal = 1.f / (b.invMass + b.invInertia * rn * rn);
             c.massTangent = 1.f / (b.invMass + b.invInertia * rt * rt);
-            // Baumgarte: push out only the penetration beyond the allowed slop.
+            // Baumgarte: push out only the penetration beyond the allowed slop, and
+            // cap the push-out speed so a deep impact can't fling the robot upward.
             c.bias = -cfg.baumgarte * (1.f / curH) * std::min(0.f, sep + cfg.slop);
+            c.bias = std::min(c.bias, cfg.maxCorrectionVel);
             contacts.push_back(c);
 
             // Foot-planted flag (distal end of a shin).
@@ -229,6 +273,36 @@ void Quadruped::solveJoint(RevoluteJoint& j) {
     j.impulse += P;
 }
 
+// Angular position servo: drive the joint's relative angular velocity so the joint
+// angle eases toward its target (a first-order approach at rate motorOmega), with the
+// total motor impulse this substep clamped to maxTorque*h. Solving it as a velocity
+// constraint (rather than an explicit torque) means it can hold the stance stiffly
+// without pumping energy into the legs the way a stiff explicit PD does.
+void Quadruped::solveMotor(RevoluteJoint& j, int jointIndex) {
+    Body& A = bodies[j.a];
+    Body& B = bodies[j.b];
+
+    const float relAngle = B.angle - A.angle;
+    const float err = relAngle - jointTarget[jointIndex];
+    const float desiredRate = -cfg.motorOmega * err;   // first-order servo toward target
+    const float relRate = B.angVel - A.angVel;
+
+    const float invInertiaSum = A.invInertia + B.invInertia;
+    if (invInertiaSum <= 0.f) return;
+    const float mEff = 1.f / invInertiaSum;
+    float impulse = mEff * (desiredRate - relRate);
+
+    // Clamp the accumulated motor impulse to the torque budget for this substep.
+    const bool isHip = (jointIndex % 2 == 0);
+    const float maxImpulse = (isHip ? cfg.hipMaxTorque : cfg.kneeMaxTorque) * curH;
+    const float old = j.motorImpulse;
+    j.motorImpulse = std::clamp(old + impulse, -maxImpulse, maxImpulse);
+    impulse = j.motorImpulse - old;
+
+    B.angVel += B.invInertia * impulse;
+    A.angVel -= A.invInertia * impulse;
+}
+
 // Ground contact: a non-penetration normal impulse (clamped >= 0) plus a Coulomb
 // friction impulse along the ground, clamped to mu * normalImpulse. The ground is
 // static, so only the one body's velocity is affected.
@@ -271,10 +345,14 @@ void Quadruped::step(float h) {
     curH = h;
     applyMotorsAndGravity(h);
     collectContacts();
+    for (auto& j : joints) j.motorImpulse = 0.f;  // fresh torque budget per substep
     warmStart();
 
     for (int it = 0; it < cfg.iterations; ++it) {
-        for (auto& j : joints) solveJoint(j);
+        for (int ji = 0; ji < kNumJoints; ++ji) {
+            solveJoint(joints[ji]);
+            solveMotor(joints[ji], ji);
+        }
         for (auto& c : contacts) solveContact(c);
     }
 

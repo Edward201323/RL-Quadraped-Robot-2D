@@ -54,10 +54,10 @@ RM = /opt/homebrew/Cellar/cmake/3.29.6/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/Users/edwardsong/Projects/current/2D robot walking"
+CMAKE_SOURCE_DIR = /Users/edwardsong/Projects/current/2DQuadraped
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/Users/edwardsong/Projects/current/2D robot walking/build"
+CMAKE_BINARY_DIR = /Users/edwardsong/Projects/current/2DQuadraped/build
 
 #=============================================================================
 # Directory level rules for the build root directory
@@ -83,14 +83,14 @@ clean: CMakeFiles/QuadrupedRL.dir/clean
 CMakeFiles/quadruped_core.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/quadruped_core.dir/build.make CMakeFiles/quadruped_core.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/quadruped_core.dir/build.make CMakeFiles/quadruped_core.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=8,9 "Built target quadruped_core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=9,10 "Built target quadruped_core"
 .PHONY : CMakeFiles/quadruped_core.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/quadruped_core.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles 2
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/quadruped_core.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles 0
 .PHONY : CMakeFiles/quadruped_core.dir/rule
 
 # Convenience name for target.
@@ -109,14 +109,14 @@ CMakeFiles/quadruped_core.dir/clean:
 CMakeFiles/QuadrupedRL.dir/all: CMakeFiles/quadruped_core.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/QuadrupedRL.dir/build.make CMakeFiles/QuadrupedRL.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/QuadrupedRL.dir/build.make CMakeFiles/QuadrupedRL.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=1,2,3,4,5,6,7 "Built target QuadrupedRL"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8 "Built target QuadrupedRL"
 .PHONY : CMakeFiles/QuadrupedRL.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/QuadrupedRL.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" 9
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles 10
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/QuadrupedRL.dir/all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles 0
 .PHONY : CMakeFiles/QuadrupedRL.dir/rule
 
 # Convenience name for target.

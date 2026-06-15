@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/Users/edwardsong/Projects/current/2D robot walking/app/physics/quadruped.cpp" "CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o" "gcc" "CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o.d"
+  "/Users/edwardsong/Projects/current/2DQuadraped/app/physics/quadruped.cpp" "CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o" "gcc" "CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

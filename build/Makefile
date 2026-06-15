@@ -57,10 +57,10 @@ RM = /opt/homebrew/Cellar/cmake/3.29.6/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/Users/edwardsong/Projects/current/2D robot walking"
+CMAKE_SOURCE_DIR = /Users/edwardsong/Projects/current/2DQuadraped
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/Users/edwardsong/Projects/current/2D robot walking/build"
+CMAKE_BINARY_DIR = /Users/edwardsong/Projects/current/2DQuadraped/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" "/Users/edwardsong/Projects/current/2D robot walking/build//CMakeFiles/progress.marks"
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles /Users/edwardsong/Projects/current/2DQuadraped/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -262,6 +262,30 @@ app/render/ground.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/QuadrupedRL.dir/build.make CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.s
 .PHONY : app/render/ground.cpp.s
 
+app/render/hidpi_macos.o: app/render/hidpi_macos.mm.o
+.PHONY : app/render/hidpi_macos.o
+
+# target to build an object file
+app/render/hidpi_macos.mm.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/QuadrupedRL.dir/build.make CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o
+.PHONY : app/render/hidpi_macos.mm.o
+
+app/render/hidpi_macos.i: app/render/hidpi_macos.mm.i
+.PHONY : app/render/hidpi_macos.i
+
+# target to preprocess a source file
+app/render/hidpi_macos.mm.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/QuadrupedRL.dir/build.make CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.i
+.PHONY : app/render/hidpi_macos.mm.i
+
+app/render/hidpi_macos.s: app/render/hidpi_macos.mm.s
+.PHONY : app/render/hidpi_macos.s
+
+# target to generate assembly for a file
+app/render/hidpi_macos.mm.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/QuadrupedRL.dir/build.make CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.s
+.PHONY : app/render/hidpi_macos.mm.s
+
 app/render/hud.o: app/render/hud.cpp.o
 .PHONY : app/render/hud.o
 
@@ -335,6 +359,9 @@ help:
 	@echo "... app/render/ground.o"
 	@echo "... app/render/ground.i"
 	@echo "... app/render/ground.s"
+	@echo "... app/render/hidpi_macos.o"
+	@echo "... app/render/hidpi_macos.i"
+	@echo "... app/render/hidpi_macos.s"
 	@echo "... app/render/hud.o"
 	@echo "... app/render/hud.i"
 	@echo "... app/render/hud.s"

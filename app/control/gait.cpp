@@ -14,28 +14,21 @@ const float kLegPhase[kNumLegs] = {0.f, kTwoPi * 0.5f, kTwoPi * 0.5f, 0.f};
 void Gait::update(Quadruped& robot, float dt, bool march) {
     if (march) phase += kTwoPi * frequency * dt;
 
-    const QuadrupedConfig& cfg = robot.config();
     for (int leg = 0; leg < kNumLegs; ++leg) {
-        const float p = phase + kLegPhase[leg];
+        // Always start from the standing stance the IK produced for this leg.
+        float hipTarget = robot.standHipTarget(leg);
+        float kneeTarget = robot.standKneeTarget(leg);
 
-        // Hip swings fore/aft; knee flexes (lifts the foot) during the swing half of
-        // the cycle so it clears the ground, then extends to plant and push.
-        float hipTarget = cfg.standHipAngle;
-        float kneeTarget = cfg.standKneeAngle;
         if (march) {
-            hipTarget += strideAmp * std::sin(p);
-            kneeTarget += liftAmp * std::max(0.f, std::sin(p));
+            const float p = phase + kLegPhase[leg];
+            const float side = (leg < 2) ? +1.f : -1.f;  // swing sense by torso end
+            // Hip swings fore/aft; knee tucks the foot up during the swing half of the
+            // cycle so it clears the ground, then extends to plant.
+            hipTarget += side * strideAmp * std::sin(p);
+            kneeTarget -= side * liftAmp * std::max(0.f, std::sin(p));
         }
 
-        const int hipJoint = 2 * leg;
-        const int kneeJoint = 2 * leg + 1;
-
-        const float hipTau = kpHip * (hipTarget - robot.jointAngle(hipJoint)) -
-                             kdHip * robot.jointRate(hipJoint);
-        const float kneeTau = kpKnee * (kneeTarget - robot.jointAngle(kneeJoint)) -
-                              kdKnee * robot.jointRate(kneeJoint);
-
-        robot.setJointTorque(hipJoint, hipTau);
-        robot.setJointTorque(kneeJoint, kneeTau);
+        robot.setJointTarget(2 * leg, hipTarget);
+        robot.setJointTarget(2 * leg + 1, kneeTarget);
     }
 }

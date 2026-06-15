@@ -1,6 +1,6 @@
 CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o: \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/ground.cpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/ground.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/render/ground.cpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/render/ground.hpp \
   /opt/homebrew/include/SFML/Graphics.hpp \
   /opt/homebrew/include/SFML/Window.hpp \
   /opt/homebrew/include/SFML/System.hpp \
@@ -871,5 +871,5 @@ CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o: \
   /opt/homebrew/include/SFML/Graphics/Sprite.hpp \
   /opt/homebrew/include/SFML/Graphics/Text.hpp \
   /opt/homebrew/include/SFML/Graphics/VertexBuffer.hpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/camera.hpp \
-  /Users/edwardsong/Projects/current/2D\ robot\ walking/app/physics/vec2.hpp
+  /Users/edwardsong/Projects/current/2DQuadraped/app/render/camera.hpp \
+  /Users/edwardsong/Projects/current/2DQuadraped/app/physics/vec2.hpp

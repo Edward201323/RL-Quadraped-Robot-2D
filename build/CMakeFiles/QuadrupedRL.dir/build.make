@@ -53,10 +53,10 @@ RM = /opt/homebrew/Cellar/cmake/3.29.6/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/Users/edwardsong/Projects/current/2D robot walking"
+CMAKE_SOURCE_DIR = /Users/edwardsong/Projects/current/2DQuadraped
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/Users/edwardsong/Projects/current/2D robot walking/build"
+CMAKE_BINARY_DIR = /Users/edwardsong/Projects/current/2DQuadraped/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/QuadrupedRL.dir/depend.make
@@ -70,88 +70,102 @@ include CMakeFiles/QuadrupedRL.dir/progress.make
 include CMakeFiles/QuadrupedRL.dir/flags.make
 
 CMakeFiles/QuadrupedRL.dir/app/main.cpp.o: CMakeFiles/QuadrupedRL.dir/flags.make
-CMakeFiles/QuadrupedRL.dir/app/main.cpp.o: /Users/edwardsong/Projects/current/2D\ robot\ walking/app/main.cpp
+CMakeFiles/QuadrupedRL.dir/app/main.cpp.o: /Users/edwardsong/Projects/current/2DQuadraped/app/main.cpp
 CMakeFiles/QuadrupedRL.dir/app/main.cpp.o: CMakeFiles/QuadrupedRL.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/main.cpp.o"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/main.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/main.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/main.cpp.o -c "/Users/edwardsong/Projects/current/2D robot walking/app/main.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/main.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/main.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/main.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/main.cpp.o -c /Users/edwardsong/Projects/current/2DQuadraped/app/main.cpp
 
 CMakeFiles/QuadrupedRL.dir/app/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/QuadrupedRL.dir/app/main.cpp.i"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/Users/edwardsong/Projects/current/2D robot walking/app/main.cpp" > CMakeFiles/QuadrupedRL.dir/app/main.cpp.i
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/edwardsong/Projects/current/2DQuadraped/app/main.cpp > CMakeFiles/QuadrupedRL.dir/app/main.cpp.i
 
 CMakeFiles/QuadrupedRL.dir/app/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/QuadrupedRL.dir/app/main.cpp.s"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/Users/edwardsong/Projects/current/2D robot walking/app/main.cpp" -o CMakeFiles/QuadrupedRL.dir/app/main.cpp.s
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/edwardsong/Projects/current/2DQuadraped/app/main.cpp -o CMakeFiles/QuadrupedRL.dir/app/main.cpp.s
 
 CMakeFiles/QuadrupedRL.dir/app/app.cpp.o: CMakeFiles/QuadrupedRL.dir/flags.make
-CMakeFiles/QuadrupedRL.dir/app/app.cpp.o: /Users/edwardsong/Projects/current/2D\ robot\ walking/app/app.cpp
+CMakeFiles/QuadrupedRL.dir/app/app.cpp.o: /Users/edwardsong/Projects/current/2DQuadraped/app/app.cpp
 CMakeFiles/QuadrupedRL.dir/app/app.cpp.o: CMakeFiles/QuadrupedRL.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/app.cpp.o"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/app.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/app.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/app.cpp.o -c "/Users/edwardsong/Projects/current/2D robot walking/app/app.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/app.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/app.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/app.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/app.cpp.o -c /Users/edwardsong/Projects/current/2DQuadraped/app/app.cpp
 
 CMakeFiles/QuadrupedRL.dir/app/app.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/QuadrupedRL.dir/app/app.cpp.i"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/Users/edwardsong/Projects/current/2D robot walking/app/app.cpp" > CMakeFiles/QuadrupedRL.dir/app/app.cpp.i
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/edwardsong/Projects/current/2DQuadraped/app/app.cpp > CMakeFiles/QuadrupedRL.dir/app/app.cpp.i
 
 CMakeFiles/QuadrupedRL.dir/app/app.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/QuadrupedRL.dir/app/app.cpp.s"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/Users/edwardsong/Projects/current/2D robot walking/app/app.cpp" -o CMakeFiles/QuadrupedRL.dir/app/app.cpp.s
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/edwardsong/Projects/current/2DQuadraped/app/app.cpp -o CMakeFiles/QuadrupedRL.dir/app/app.cpp.s
 
 CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o: CMakeFiles/QuadrupedRL.dir/flags.make
-CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o: /Users/edwardsong/Projects/current/2D\ robot\ walking/app/control/gait.cpp
+CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o: /Users/edwardsong/Projects/current/2DQuadraped/app/control/gait.cpp
 CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o: CMakeFiles/QuadrupedRL.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o -c "/Users/edwardsong/Projects/current/2D robot walking/app/control/gait.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o -c /Users/edwardsong/Projects/current/2DQuadraped/app/control/gait.cpp
 
 CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.i"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/Users/edwardsong/Projects/current/2D robot walking/app/control/gait.cpp" > CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.i
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/edwardsong/Projects/current/2DQuadraped/app/control/gait.cpp > CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.i
 
 CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.s"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/Users/edwardsong/Projects/current/2D robot walking/app/control/gait.cpp" -o CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.s
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/edwardsong/Projects/current/2DQuadraped/app/control/gait.cpp -o CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.s
 
 CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o: CMakeFiles/QuadrupedRL.dir/flags.make
-CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o: /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/ground.cpp
+CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o: /Users/edwardsong/Projects/current/2DQuadraped/app/render/ground.cpp
 CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o: CMakeFiles/QuadrupedRL.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o -c "/Users/edwardsong/Projects/current/2D robot walking/app/render/ground.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o -c /Users/edwardsong/Projects/current/2DQuadraped/app/render/ground.cpp
 
 CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.i"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/Users/edwardsong/Projects/current/2D robot walking/app/render/ground.cpp" > CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.i
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/edwardsong/Projects/current/2DQuadraped/app/render/ground.cpp > CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.i
 
 CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.s"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/Users/edwardsong/Projects/current/2D robot walking/app/render/ground.cpp" -o CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.s
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/edwardsong/Projects/current/2DQuadraped/app/render/ground.cpp -o CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.s
 
 CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o: CMakeFiles/QuadrupedRL.dir/flags.make
-CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o: /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/robot.cpp
+CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o: /Users/edwardsong/Projects/current/2DQuadraped/app/render/robot.cpp
 CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o: CMakeFiles/QuadrupedRL.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o -c "/Users/edwardsong/Projects/current/2D robot walking/app/render/robot.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o -c /Users/edwardsong/Projects/current/2DQuadraped/app/render/robot.cpp
 
 CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.i"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/Users/edwardsong/Projects/current/2D robot walking/app/render/robot.cpp" > CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.i
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/edwardsong/Projects/current/2DQuadraped/app/render/robot.cpp > CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.i
 
 CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.s"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/Users/edwardsong/Projects/current/2D robot walking/app/render/robot.cpp" -o CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.s
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/edwardsong/Projects/current/2DQuadraped/app/render/robot.cpp -o CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.s
 
 CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o: CMakeFiles/QuadrupedRL.dir/flags.make
-CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o: /Users/edwardsong/Projects/current/2D\ robot\ walking/app/render/hud.cpp
+CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o: /Users/edwardsong/Projects/current/2DQuadraped/app/render/hud.cpp
 CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o: CMakeFiles/QuadrupedRL.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o -c "/Users/edwardsong/Projects/current/2D robot walking/app/render/hud.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o -MF CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o.d -o CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o -c /Users/edwardsong/Projects/current/2DQuadraped/app/render/hud.cpp
 
 CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.i"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/Users/edwardsong/Projects/current/2D robot walking/app/render/hud.cpp" > CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.i
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/edwardsong/Projects/current/2DQuadraped/app/render/hud.cpp > CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.i
 
 CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.s"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/Users/edwardsong/Projects/current/2D robot walking/app/render/hud.cpp" -o CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.s
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/edwardsong/Projects/current/2DQuadraped/app/render/hud.cpp -o CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.s
+
+CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o: CMakeFiles/QuadrupedRL.dir/flags.make
+CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o: /Users/edwardsong/Projects/current/2DQuadraped/app/render/hidpi_macos.mm
+CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o: CMakeFiles/QuadrupedRL.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o -MF CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o.d -o CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o -c /Users/edwardsong/Projects/current/2DQuadraped/app/render/hidpi_macos.mm
+
+CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/edwardsong/Projects/current/2DQuadraped/app/render/hidpi_macos.mm > CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.i
+
+CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/edwardsong/Projects/current/2DQuadraped/app/render/hidpi_macos.mm -o CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.s
 
 # Object files for target QuadrupedRL
 QuadrupedRL_OBJECTS = \
@@ -160,7 +174,8 @@ QuadrupedRL_OBJECTS = \
 "CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o" \
 "CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o" \
 "CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o" \
-"CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o"
+"CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o" \
+"CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o"
 
 # External object files for target QuadrupedRL
 QuadrupedRL_EXTERNAL_OBJECTS =
@@ -171,13 +186,14 @@ QuadrupedRL: CMakeFiles/QuadrupedRL.dir/app/control/gait.cpp.o
 QuadrupedRL: CMakeFiles/QuadrupedRL.dir/app/render/ground.cpp.o
 QuadrupedRL: CMakeFiles/QuadrupedRL.dir/app/render/robot.cpp.o
 QuadrupedRL: CMakeFiles/QuadrupedRL.dir/app/render/hud.cpp.o
+QuadrupedRL: CMakeFiles/QuadrupedRL.dir/app/render/hidpi_macos.mm.o
 QuadrupedRL: CMakeFiles/QuadrupedRL.dir/build.make
 QuadrupedRL: libquadruped_core.a
 QuadrupedRL: /opt/homebrew/lib/libsfml-graphics.2.6.2.dylib
 QuadrupedRL: /opt/homebrew/lib/libsfml-window.2.6.2.dylib
 QuadrupedRL: /opt/homebrew/lib/libsfml-system.2.6.2.dylib
 QuadrupedRL: CMakeFiles/QuadrupedRL.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable QuadrupedRL"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable QuadrupedRL"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/QuadrupedRL.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -189,6 +205,6 @@ CMakeFiles/QuadrupedRL.dir/clean:
 .PHONY : CMakeFiles/QuadrupedRL.dir/clean
 
 CMakeFiles/QuadrupedRL.dir/depend:
-	cd "/Users/edwardsong/Projects/current/2D robot walking/build" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/Users/edwardsong/Projects/current/2D robot walking" "/Users/edwardsong/Projects/current/2D robot walking" "/Users/edwardsong/Projects/current/2D robot walking/build" "/Users/edwardsong/Projects/current/2D robot walking/build" "/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles/QuadrupedRL.dir/DependInfo.cmake" "--color=$(COLOR)"
+	cd /Users/edwardsong/Projects/current/2DQuadraped/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/edwardsong/Projects/current/2DQuadraped /Users/edwardsong/Projects/current/2DQuadraped /Users/edwardsong/Projects/current/2DQuadraped/build /Users/edwardsong/Projects/current/2DQuadraped/build /Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles/QuadrupedRL.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/QuadrupedRL.dir/depend
 

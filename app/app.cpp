@@ -5,6 +5,7 @@
 #include <cstdio>
 
 #include "render/ground.hpp"
+#include "render/hidpi.hpp"
 
 namespace {
 // Rendering constants. The camera converts physics meters to pixels at draw time.
@@ -30,6 +31,21 @@ App::App(int /*argc*/, char** /*argv*/)
       marching(false),
       dragging(false) {
     window.setFramerateLimit(60);
+
+    // Render at the display's native (Retina) resolution instead of letting the OS
+    // upscale a point-sized surface. The GL surface grows by `backingScale`, so we
+    // stretch SFML's viewport by the same factor to cover it; the view's coordinate
+    // space stays the window's point size, so all drawing/mouse math is unchanged.
+    float backingScale = 1.f;
+#ifdef __APPLE__
+    window.setActive(true);  // make the GL context current so the shim can update it
+    backingScale = enableHiDpiRendering(window.getSystemHandle());
+#endif
+    if (backingScale > 1.f) {
+        sf::View view = window.getView();
+        view.setViewport({0.f, 1.f - backingScale, backingScale, backingScale});
+        window.setView(view);
+    }
 
     camera.pixelsPerMeter = kPixelsPerMeter;
     camera.screenWidth = static_cast<float>(window.getSize().x);
@@ -81,10 +97,12 @@ void App::processEvents() {
                 case sf::Keyboard::Space: marching = !marching; break;
                 case sf::Keyboard::R: resetRobot(); break;
                 case sf::Keyboard::Left:
-                    sim.applyTorsoImpulse({-kShoveImpulse, 0.f});
+                    // Ignore shoves once the robot has fallen/flipped — only an
+                    // upright robot responds to the move controls.
+                    if (!sim.isDone()) sim.applyTorsoImpulse({-kShoveImpulse, 0.f});
                     break;
                 case sf::Keyboard::Right:
-                    sim.applyTorsoImpulse({+kShoveImpulse, 0.f});
+                    if (!sim.isDone()) sim.applyTorsoImpulse({+kShoveImpulse, 0.f});
                     break;
                 case sf::Keyboard::Escape: window.close(); break;
                 default: break;

@@ -48,12 +48,14 @@ struct Body {
 };
 
 // Revolute joint pinning a point on body A to a point on body B (the anchors must
-// coincide). Holds the warm-start impulse so resting joints stay stiff cheaply.
+// coincide), with an angular position-servo motor. Holds the warm-start impulse so
+// resting joints stay stiff cheaply.
 struct RevoluteJoint {
     int a = 0, b = 0;        // body indices
     Vec2 localAnchorA;       // anchor in A's local frame
     Vec2 localAnchorB;       // anchor in B's local frame
-    Vec2 impulse;            // accumulated constraint impulse (warm start)
+    Vec2 impulse;            // accumulated point-constraint impulse (warm start)
+    float motorImpulse = 0.f;  // accumulated motor impulse this substep (clamp budget)
 };
 
 struct QuadrupedConfig {
@@ -68,27 +70,39 @@ struct QuadrupedConfig {
     // sit at +hipOffset, rear legs at -hipOffset.
     float hipOffset = 0.24f;
 
-    // Resting (standing) joint angles, relative: hip = thigh vs. torso, knee = shin
-    // vs. thigh. The thigh points down-and-back, the knee folds the shin down-and-
-    // forward, planting the foot roughly under the hip with a clear bend.
-    float standHipAngle = -2.10f;   // rad (thigh, relative to the torso)
-    float standKneeAngle = 1.40f;   // rad (shin, relative to the thigh)
+    // Standing stance, defined by where each foot is planted relative to its hip.
+    // Front feet reach forward by +stanceReach, rear feet back by -stanceReach, and
+    // all feet sit stanceDrop below the hip. This splays the legs into a low, wide
+    // sawhorse base (foot well outside the hips) so the stance is statically stable
+    // and a simple joint controller can hold it. The per-leg hip/knee angles are then
+    // solved by inverse kinematics (see computeStance) — the bent, image-like pose.
+    float stanceReach = 0.16f;  // |foot x| from its hip (m), front +, rear -
+    float stanceDrop = 0.42f;   // foot depth below the hip (m)
 
-    // Motor limits — the most torque a joint can exert (the control authority a
-    // policy gets). Hips are stronger than knees, as on real legged robots.
-    float hipMaxTorque = 90.f;   // N*m
-    float kneeMaxTorque = 70.f;  // N*m
+    // Actuators are angular position servos at each joint: they drive the joint
+    // toward a commanded target angle, capped by a maximum torque. This is the
+    // control interface a policy gets (target angles = the action), and being solved
+    // as a velocity constraint it can't pump energy the way an explicit stiff PD does.
+    float motorOmega = 26.f;      // servo speed (1/s): how fast it closes angle error
+    float hipMaxTorque = 220.f;   // N*m — control authority; sized to hold the stance
+    float kneeMaxTorque = 180.f;  // N*m. Hips are stronger, as on real legged robots.
 
     // Ground at y = groundHeight; everything below is solid. Coulomb friction.
     float groundHeight = 0.f;
     float groundFriction = 1.1f;
 
+    // Intrinsic viscous damping at every joint (N*m per rad/s of relative rotation).
+    // Independent of the controller — it bleeds energy out of the leg linkage so the
+    // legs settle instead of resonating like springs.
+    float jointDamping = 0.8f;
+
     // Solver / integration.
     float maxDt = 0.05f;       // dt cap so one long frame can't explode the solver (s)
     int substeps = 8;          // integration substeps per advance()
-    int iterations = 12;       // velocity-solver iterations per substep
+    int iterations = 20;       // velocity-solver iterations per substep
     float baumgarte = 0.2f;    // position-correction fraction folded into velocity bias
     float slop = 0.005f;       // allowed penetration before correction kicks in (m)
+    float maxCorrectionVel = 0.2f;  // cap on contact push-out speed (m/s) — no launches
 
     // isDone() failure thresholds: torso center too low, or tipped too far.
     float fallHeight = 0.28f;  // torso center below this => fallen (m)
@@ -105,9 +119,15 @@ public:
     // the ground).
     void reset(float x = 0.f);
 
-    // Control input: a torque for each joint, persisted until changed. Indexing:
-    // jointTorque[2*leg + 0] = hip, [2*leg + 1] = knee. Values are clamped to the
-    // per-joint motor limits inside advance().
+    // Control input: the target angle for each joint's position servo, persisted
+    // until changed. Indexing: joint = 2*leg + (0 hip | 1 knee). The servo drives the
+    // joint toward this angle within its torque limit. (This is the action a policy
+    // would output.) reset() initializes every target to the standing stance.
+    void setJointTarget(int joint, float angle);
+    float getJointTarget(int joint) const;
+
+    // Optional additive feedforward torque per joint (default 0), applied on top of
+    // the servo — e.g. for a torque-based control experiment.
     void setJointTorque(int joint, float torque);
     float getJointTorque(int joint) const;
 
@@ -142,6 +162,12 @@ public:
     Vec2 footPos(int leg) const { return bodies[shinIndex(leg)].distal(); }
     bool footContact(int leg) const { return feetDown[leg]; }
 
+    // Resting hip/knee target angles (relative) for a leg, solved by inverse
+    // kinematics from the stance in the config. A controller holds the robot up by
+    // driving the joints toward these (and perturbs them to walk).
+    float standHipTarget(int leg) const { return standHip[leg]; }
+    float standKneeTarget(int leg) const { return standKnee[leg]; }
+
     // True once the torso has fallen (too low or tipped past the tilt limit).
     bool isDone() const;
 
@@ -162,18 +188,23 @@ private:
     };
 
     void initBody(Body& b, float length, float radius, float mass);
+    void computeStance();               // IK the per-leg resting hip/knee angles
     void step(float h);                 // one substep
     void collectContacts();             // ground collision detection for this substep
     void applyMotorsAndGravity(float h);
     void warmStart();
     void solveJoint(RevoluteJoint& j);
+    void solveMotor(RevoluteJoint& j, int jointIndex);
     void solveContact(Contact& c);
 
     QuadrupedConfig cfg;
     std::vector<Body> bodies;            // [0] torso, then per-leg thigh/shin
     std::vector<RevoluteJoint> joints;   // hip + knee per leg
     std::vector<Contact> contacts;       // rebuilt each substep
-    float jointTorque[kNumJoints] = {};  // current motor commands (N*m)
+    float jointTarget[kNumJoints] = {};  // servo target angle per joint (rad)
+    float jointTorque[kNumJoints] = {};  // optional feedforward torque per joint (N*m)
     bool feetDown[kNumLegs] = {};        // foot-in-contact flags (for rendering)
+    float standHip[kNumLegs] = {};       // IK'd resting hip angle per leg (rad)
+    float standKnee[kNumLegs] = {};      // IK'd resting knee angle per leg (rad)
     float curH = 0.f;                    // substep size, shared with the solver
 };

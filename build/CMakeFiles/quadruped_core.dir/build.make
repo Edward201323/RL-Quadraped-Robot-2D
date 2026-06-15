@@ -53,10 +53,10 @@ RM = /opt/homebrew/Cellar/cmake/3.29.6/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/Users/edwardsong/Projects/current/2D robot walking"
+CMAKE_SOURCE_DIR = /Users/edwardsong/Projects/current/2DQuadraped
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/Users/edwardsong/Projects/current/2D robot walking/build"
+CMAKE_BINARY_DIR = /Users/edwardsong/Projects/current/2DQuadraped/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/quadruped_core.dir/depend.make
@@ -70,18 +70,18 @@ include CMakeFiles/quadruped_core.dir/progress.make
 include CMakeFiles/quadruped_core.dir/flags.make
 
 CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o: CMakeFiles/quadruped_core.dir/flags.make
-CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o: /Users/edwardsong/Projects/current/2D\ robot\ walking/app/physics/quadruped.cpp
+CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o: /Users/edwardsong/Projects/current/2DQuadraped/app/physics/quadruped.cpp
 CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o: CMakeFiles/quadruped_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o -MF CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o.d -o CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o -c "/Users/edwardsong/Projects/current/2D robot walking/app/physics/quadruped.cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o -MF CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o.d -o CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o -c /Users/edwardsong/Projects/current/2DQuadraped/app/physics/quadruped.cpp
 
 CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.i"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/Users/edwardsong/Projects/current/2D robot walking/app/physics/quadruped.cpp" > CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.i
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/edwardsong/Projects/current/2DQuadraped/app/physics/quadruped.cpp > CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.i
 
 CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.s"
-	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/Users/edwardsong/Projects/current/2D robot walking/app/physics/quadruped.cpp" -o CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.s
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/edwardsong/Projects/current/2DQuadraped/app/physics/quadruped.cpp -o CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.s
 
 # Object files for target quadruped_core
 quadruped_core_OBJECTS = \
@@ -93,7 +93,7 @@ quadruped_core_EXTERNAL_OBJECTS =
 libquadruped_core.a: CMakeFiles/quadruped_core.dir/app/physics/quadruped.cpp.o
 libquadruped_core.a: CMakeFiles/quadruped_core.dir/build.make
 libquadruped_core.a: CMakeFiles/quadruped_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libquadruped_core.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libquadruped_core.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/quadruped_core.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/quadruped_core.dir/link.txt --verbose=$(VERBOSE)
 
@@ -106,6 +106,6 @@ CMakeFiles/quadruped_core.dir/clean:
 .PHONY : CMakeFiles/quadruped_core.dir/clean
 
 CMakeFiles/quadruped_core.dir/depend:
-	cd "/Users/edwardsong/Projects/current/2D robot walking/build" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/Users/edwardsong/Projects/current/2D robot walking" "/Users/edwardsong/Projects/current/2D robot walking" "/Users/edwardsong/Projects/current/2D robot walking/build" "/Users/edwardsong/Projects/current/2D robot walking/build" "/Users/edwardsong/Projects/current/2D robot walking/build/CMakeFiles/quadruped_core.dir/DependInfo.cmake" "--color=$(COLOR)"
+	cd /Users/edwardsong/Projects/current/2DQuadraped/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/edwardsong/Projects/current/2DQuadraped /Users/edwardsong/Projects/current/2DQuadraped /Users/edwardsong/Projects/current/2DQuadraped/build /Users/edwardsong/Projects/current/2DQuadraped/build /Users/edwardsong/Projects/current/2DQuadraped/build/CMakeFiles/quadruped_core.dir/DependInfo.cmake "--color=$(COLOR)"
 .PHONY : CMakeFiles/quadruped_core.dir/depend
 
