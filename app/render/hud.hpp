@@ -18,6 +18,10 @@ public:
     // Faint right-aligned controls hint in the top-right corner.
     void drawCornerHint(sf::RenderWindow& window, const std::string& text) const;
 
+    // The loaded font, or nullptr if none was found, so other renderers (e.g. the
+    // ground ruler's milestone labels) can share it without owning a second copy.
+    const sf::Font* fontOrNull() const { return hasFont ? &font : nullptr; }
+
 private:
     sf::Font font;
     bool hasFont;

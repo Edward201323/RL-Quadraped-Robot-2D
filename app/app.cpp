@@ -136,7 +136,7 @@ void App::update(float dt) {
 void App::render() {
     window.clear(sf::Color(206, 210, 218));
 
-    drawGround(window, camera);
+    drawGround(window, camera, hud.fontOrNull());
     robot.draw(window, camera, sim);
 
     hud.drawTextBox(window, statusText(), 24.f, 20.f,
