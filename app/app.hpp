@@ -40,4 +40,5 @@ private:
 
     bool marching;     // Space toggles the leg-cycling demo
     bool dragging;     // left mouse button held => spring-drag the torso
+    float renderScale; // surface pixels per logical unit (2.0 on a Retina viewport)
 };

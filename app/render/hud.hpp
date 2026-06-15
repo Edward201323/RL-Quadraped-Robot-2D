@@ -22,7 +22,13 @@ public:
     // ground ruler's milestone labels) can share it without owning a second copy.
     const sf::Font* fontOrNull() const { return hasFont ? &font : nullptr; }
 
+    // Pixels-per-logical-unit of the render surface (2.0 on a Retina viewport). Glyphs
+    // are rasterised at this multiple of their on-screen size and scaled back down, so
+    // text is drawn 1:1 with the backing store instead of being magnified and blurred.
+    void setRenderScale(float scale) { renderScale = scale > 0.f ? scale : 1.f; }
+
 private:
     sf::Font font;
     bool hasFont;
+    float renderScale = 1.f;
 };

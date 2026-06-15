@@ -29,7 +29,8 @@ App::App(int /*argc*/, char** /*argv*/)
              sf::Style::Titlebar | sf::Style::Close, makeContextSettings()),
       sim(),
       marching(false),
-      dragging(false) {
+      dragging(false),
+      renderScale(1.f) {
     window.setFramerateLimit(60);
 
     // Render at the display's native (Retina) resolution instead of letting the OS
@@ -46,6 +47,9 @@ App::App(int /*argc*/, char** /*argv*/)
         view.setViewport({0.f, 1.f - backingScale, backingScale, backingScale});
         window.setView(view);
     }
+    // Text is rasterised at this scale so glyphs stay sharp on the enlarged surface.
+    renderScale = backingScale;
+    hud.setRenderScale(renderScale);
 
     camera.pixelsPerMeter = kPixelsPerMeter;
     camera.screenWidth = static_cast<float>(window.getSize().x);
@@ -136,7 +140,7 @@ void App::update(float dt) {
 void App::render() {
     window.clear(sf::Color(206, 210, 218));
 
-    drawGround(window, camera, hud.fontOrNull());
+    drawGround(window, camera, hud.fontOrNull(), renderScale);
     robot.draw(window, camera, sim);
 
     hud.drawTextBox(window, statusText(), 24.f, 20.f,

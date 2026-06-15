@@ -3,7 +3,8 @@
 #include <cmath>
 #include <cstdio>
 
-void drawGround(sf::RenderWindow& window, const Camera& camera, const sf::Font* font) {
+void drawGround(sf::RenderWindow& window, const Camera& camera, const sf::Font* font,
+                float renderScale) {
     const float W = static_cast<float>(window.getSize().x);
     const float H = static_cast<float>(window.getSize().y);
     const float surfaceY = camera.groundScreenY;
@@ -48,10 +49,14 @@ void drawGround(sf::RenderWindow& window, const Camera& camera, const sf::Font* 
         if (major && font) {
             char buf[16];
             std::snprintf(buf, sizeof(buf), "%ld m", std::lround(wx));
-            sf::Text label(buf, *font, 13);
+            // Rasterise at the surface resolution, then scale back so the label is
+            // crisp rather than a magnified bitmap (see Hud::crispText).
+            const float s = renderScale > 0.f ? renderScale : 1.f;
+            sf::Text label(buf, *font, static_cast<unsigned>(std::lround(13 * s)));
+            label.setScale(1.f / s, 1.f / s);
             label.setFillColor(sf::Color(170, 176, 188));
             const sf::FloatRect lb = label.getLocalBounds();
-            label.setPosition(std::round(sx - lb.left - lb.width * 0.5f),
+            label.setPosition(std::round(sx - (lb.left + lb.width * 0.5f) / s),
                               surfaceY + tickH + 4.f);
             window.draw(label);
         }

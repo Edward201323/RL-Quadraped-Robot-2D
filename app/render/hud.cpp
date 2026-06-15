@@ -11,6 +11,15 @@ const char* kFontPaths[] = {
     "/System/Library/Fonts/Helvetica.ttc",
 };
 
+// Build an sf::Text that stays crisp under a scaled-up render surface: rasterise the
+// glyphs at `baseSize * scale` pixels, then shrink the text by 1/scale so it occupies
+// `baseSize` logical pixels on screen but is drawn at the surface's native resolution.
+sf::Text crispText(const std::string& s, const sf::Font& font, unsigned baseSize, float scale) {
+    sf::Text t(s, font, static_cast<unsigned>(std::lround(baseSize * scale)));
+    t.setScale(1.f / scale, 1.f / scale);
+    return t;
+}
+
 // A w x h rounded rectangle (origin at its top-left) as a convex polygon.
 sf::ConvexShape roundedRect(float w, float h, float r) {
     const int cps = 6;  // points per corner
@@ -44,12 +53,15 @@ void Hud::drawTextBox(sf::RenderWindow& window, const std::string& text, float x
                       sf::Color outline) const {
     if (!hasFont) return;
 
-    sf::Text label(text, font, 16);
+    sf::Text label = crispText(text, font, 16, renderScale);
     label.setFillColor(sf::Color(235, 238, 245));
+    // getLocalBounds() is in rasterised glyph pixels; divide by the scale to get the
+    // on-screen (logical) size the panel must wrap.
     const sf::FloatRect b = label.getLocalBounds();
+    const float bw = b.width / renderScale, bh = b.height / renderScale, bt = b.top / renderScale;
     const float padX = 14.f, padY = 12.f;
-    const float w = b.width + 2.f * padX;
-    const float h = b.height + 2.f * padY + b.top;
+    const float w = bw + 2.f * padX;
+    const float h = bh + 2.f * padY + bt;
 
     sf::ConvexShape panel = roundedRect(w, h, 10.f);
     panel.setPosition(x, y);
@@ -64,10 +76,10 @@ void Hud::drawTextBox(sf::RenderWindow& window, const std::string& text, float x
 
 void Hud::drawCornerHint(sf::RenderWindow& window, const std::string& text) const {
     if (!hasFont) return;
-    sf::Text label(text, font, 14);
+    sf::Text label = crispText(text, font, 14, renderScale);
     label.setFillColor(sf::Color(180, 184, 192, 200));
-    const sf::FloatRect b = label.getLocalBounds();
+    const float bw = label.getLocalBounds().width / renderScale;
     const float margin = 18.f;
-    label.setPosition(static_cast<float>(window.getSize().x) - b.width - margin, margin);
+    label.setPosition(static_cast<float>(window.getSize().x) - bw - margin, margin);
     window.draw(label);
 }
